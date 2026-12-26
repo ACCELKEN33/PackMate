@@ -105,8 +105,12 @@
     <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-ocean-100 no-print">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <div class="flex items-center gap-2.5 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ocean-500 to-teal-600 flex items-center justify-center text-white shadow-md shadow-ocean-500/20">
-                    <i data-lucide="luggage" class="w-5 h-5"></i>
+                <div class="w-10 h-10 rounded-xl overflow-hidden shadow-md shadow-ocean-900/20 shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="w-full h-full" fill="none">
+                        <rect width="64" height="64" rx="16" fill="#134e4a"/>
+                        <path d="M22 48V18C22 15.7909 23.7909 14 26 14H36C42.6274 14 48 19.3726 48 26C48 32.6274 42.6274 38 36 38H22" stroke="#14b8a6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="35" cy="26" r="4" fill="#f97316"/>
+                    </svg>
                 </div>
                 <div>
                     <h1 class="font-extrabold text-lg sm:text-xl leading-none tracking-tight text-slate-900">Pack<span class="text-ocean-600">Mate</span></h1>
@@ -498,6 +502,46 @@
     <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-5 py-3 rounded-2xl bg-slate-900 text-white text-sm font-semibold shadow-xl no-print">
         <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
         <span id="toast-message">Berhasil!</span>
+    </div>
+
+    <!-- Floating Button & Chat Widget Paki -->
+    <button id="paki-fab" onclick="togglePakiChat()" class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-gradient-to-r from-ocean-600 to-teal-500 hover:from-ocean-700 hover:to-teal-600 text-white font-bold text-sm shadow-xl shadow-ocean-600/30 transition-all active:scale-95 no-print">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        <span>Tanya Paki</span>
+    </button>
+
+    <div id="paki-chat-panel" class="fixed bottom-20 right-4 sm:right-5 z-50 hidden w-[calc(100vw-2rem)] sm:w-96 max-h-[75vh] bg-white rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden no-print fade-in">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-ocean-600 to-teal-600 text-white px-4 py-3.5 flex items-center justify-between shrink-0">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
+                    <i data-lucide="bot" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <div class="font-extrabold text-sm leading-tight">Paki</div>
+                    <div class="text-[11px] text-ocean-100 leading-tight">Asisten Packing PackMate</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-1">
+                <button type="button" onclick="clearPakiHistory()" class="p-1.5 rounded-lg hover:bg-white/15 transition-colors" title="Hapus riwayat chat">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+                <button type="button" onclick="togglePakiChat()" class="p-1.5 rounded-lg hover:bg-white/15 transition-colors" title="Tutup">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Messages -->
+        <div id="paki-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/70 min-h-[260px] max-h-[380px]"></div>
+
+        <!-- Input -->
+        <form onsubmit="sendPakiMessage(event)" class="p-3 bg-white border-t border-slate-100 flex items-center gap-2 shrink-0">
+            <input type="text" id="paki-input" placeholder="Tanya Paki soal packing..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-ocean-500 outline-none text-xs sm:text-sm font-medium" autocomplete="off">
+            <button type="submit" id="paki-send-btn" class="w-10 h-10 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+        </form>
     </div>
 
     <script>
@@ -1283,6 +1327,251 @@
                 renderAll();
             }
         });
+    </script>
+
+    <!-- Firebase & Paki AI Integration -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCp6Zcy_UMh7d1M3q7PtHRcTIa4Lp1mdCs",
+            authDomain: "packmate---paki-ai.firebaseapp.com",
+            projectId: "packmate---paki-ai",
+            storageBucket: "packmate---paki-ai.firebasestorage.app",
+            messagingSenderId: "107622391667",
+            appId: "1:107622391667:web:fbce0384b732d0ed2e6f06",
+            measurementId: "G-0BJ8ESP07L"
+        };
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'packmate-paki-ai';
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let currentUser = null;
+        let pakiMessages = [
+            {
+                id: 'welcome',
+                role: 'assistant',
+                text: 'Hai! Aku Paki, asisten packing kamu. Tanya apa saja soal kebutuhan baju, kaos kaki, barang outdoor, atau strategi tiba subuh—aku siap bantu!',
+                createdAt: 0
+            }
+        ];
+        let unsubscribeChat = null;
+        let isSending = false;
+
+        function renderPakiMessages() {
+            const container = document.getElementById('paki-messages');
+            if (!container) return;
+
+            const sorted = [...pakiMessages].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+            container.innerHTML = sorted.map(msg => {
+                if (msg.role === 'user') {
+                    return `
+                        <div class="flex justify-end">
+                            <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl rounded-br-sm bg-ocean-600 text-white text-xs sm:text-sm leading-relaxed shadow-sm">
+                                ${escapeHtml(msg.text)}
+                            </div>
+                        </div>
+                    `;
+                }
+                return `
+                    <div class="flex items-start gap-2">
+                        <div class="w-7 h-7 rounded-lg bg-ocean-100 text-ocean-700 flex items-center justify-center shrink-0 mt-0.5">
+                            <i data-lucide="bot" class="w-4 h-4"></i>
+                        </div>
+                        <div class="max-w-[82%] space-y-1">
+                            <div class="text-[11px] font-bold text-ocean-700 px-1">Paki</div>
+                            <div class="px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm leading-relaxed shadow-sm whitespace-pre-line">${escapeHtml(msg.text).trim()}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            if (isSending) {
+                container.innerHTML += `
+                    <div class="flex items-start gap-2">
+                        <div class="w-7 h-7 rounded-lg bg-ocean-100 text-ocean-700 flex items-center justify-center shrink-0 mt-0.5">
+                            <i data-lucide="bot" class="w-4 h-4"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="text-[11px] font-bold text-ocean-700 px-1">Paki</div>
+                            <div class="px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-white border border-slate-200 text-slate-400 text-xs italic">Paki sedang mengetik...</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.scrollTop = container.scrollHeight;
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function getTripContextSummary() {
+            const c = window.state?.config || {};
+            const dur = typeof window.getDuration === 'function' ? window.getDuration() : { days: 0, nights: 0 };
+            return `Profil: ${c.gender || 'belum dipilih'}, Durasi: ${dur.days} hari ${dur.nights} malam, Mandi: ${c.showerFreq || '-'}x/hari, Kaos kaki: ${c.sockFreq || '-'}x/hari, Outdoor/basah: ${c.outdoor ? 'Ya' : 'Tidak'}, Laundry: ${c.laundry ? 'Ya' : 'Tidak'}, Jam tiba: ${c.arrivalTime || '00:00'}, Rencana mandi saat tiba: ${c.arrivalShowerPlan || 'belum dipilih'}.`;
+        }
+
+        function buildSmartFallbackReply(userText) {
+            const q = userText.toLowerCase();
+            const dur = typeof window.getDuration === 'function' ? window.getDuration() : { days: 0, nights: 0 };
+            const c = window.state?.config || {};
+            const days = dur.days || 0;
+            const maxDays = c.laundry ? Math.min(days, 3) : days;
+
+            if (q.includes('halo') || q.includes('hai') || q.includes('hi') || q.includes('paki')) {
+                return 'Hai! Ada yang bisa Paki bantu buat rencana packing kamu? Kamu bisa tanya soal jumlah baju, kaos kaki, barang outdoor, atau tips tiba subuh.';
+            }
+            if (q.includes('kaos kaki') || q.includes('sock')) {
+                const count = days > 0 && c.sockFreq ? Math.max(1, maxDays * c.sockFreq) : 'isi tanggal & frekuensi dulu ya';
+                return `Berdasarkan pengaturanmu, kebutuhan kaos kaki kamu: ${count}${typeof count === 'number' ? ' pasang' : ''}. Kalau ada aktivitas basah, bawa 1 pasang ekstra di tas kecil!`;
+            }
+            if (q.includes('baju') || q.includes('pakaian') || q.includes('celana')) {
+                if (days === 0) return 'Pilih dulu tanggal berangkat & pulang di atas supaya Paki bisa hitung jumlah baju yang pas buatmu!';
+                const top = c.laundry ? Math.min(days, 4) : (days + (c.showerFreq === 3 ? 1 : 0));
+                const bottom = Math.max(1, Math.ceil(maxDays / 2));
+                return `Untuk ${days} hari ${dur.nights} malam, kamu butuh sekitar ${top} atasan dan ${bottom} bawahan${c.outdoor ? ` + ${c.extraOutdoorSets || 2} set cadangan outdoor` : ''}.`;
+            }
+            if (q.includes('subuh') || q.includes('dingin') || q.includes('malang') || q.includes('mandi')) {
+                return 'Kalau tiba subuh/dini hari, taruh 1 set baju ganti, pakaian dalam, tisu basah, dan jaket di Tas Kecil (Top of Bag) supaya kamu nggak perlu bongkar koper saat kedinginan.';
+            }
+            return `Paki mencatat pengaturanmu (${getTripContextSummary()}). Coba tanyakan lebih spesifik misalnya "butuh berapa baju?", "kaos kaki berapa?", atau "tips tiba subuh".`;
+        }
+
+        async function callGeminiAPI(userText) {
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: userText }] }],
+                systemInstruction: {
+                    parts: [{
+                        text: `Kamu adalah Paki, asisten packing ramah berbahasa Indonesia di aplikasi PackMate. Jawab singkat, jelas, dan praktis. Konteks perjalanan pengguna saat ini: ${getTripContextSummary()}`
+                    }]
+                }
+            };
+
+            const res = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error('API request failed');
+            const data = await res.json();
+            const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!reply) throw new Error('Empty reply');
+            return reply;
+        }
+
+        async function saveChatMessage(role, text) {
+            const msg = {
+                id: 'local_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                role,
+                text,
+                createdAt: Date.now()
+            };
+            pakiMessages.push(msg);
+            renderPakiMessages();
+
+            if (!currentUser) return;
+            try {
+                const colRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'ai_chats');
+                await addDoc(colRef, { role, text, createdAt: msg.createdAt });
+            } catch (err) {
+                console.warn('Gagal menyimpan chat ke Firestore:', err);
+            }
+        }
+
+        function subscribeToChats(user) {
+            if (unsubscribeChat) unsubscribeChat();
+            const colRef = collection(db, 'artifacts', appId, 'users', user.uid, 'ai_chats');
+            unsubscribeChat = onSnapshot(colRef, (snapshot) => {
+                if (snapshot.empty) return;
+                const remote = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                const welcome = pakiMessages.find(m => m.id === 'welcome');
+                pakiMessages = welcome ? [welcome, ...remote] : remote;
+                renderPakiMessages();
+            }, (error) => {
+                console.warn('Firestore snapshot error:', error);
+            });
+        }
+
+        window.togglePakiChat = function () {
+            const panel = document.getElementById('paki-chat-panel');
+            if (!panel) return;
+            panel.classList.toggle('hidden');
+            if (!panel.classList.contains('hidden')) {
+                renderPakiMessages();
+                setTimeout(() => document.getElementById('paki-input')?.focus(), 100);
+            }
+        };
+
+        window.sendPakiMessage = async function (event) {
+            event.preventDefault();
+            if (isSending) return;
+            const input = document.getElementById('paki-input');
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = '';
+
+            isSending = true;
+            await saveChatMessage('user', text);
+
+            let replyText;
+            try {
+                replyText = await callGeminiAPI(text);
+            } catch (err) {
+                replyText = buildSmartFallbackReply(text);
+            }
+
+            isSending = false;
+            await saveChatMessage('assistant', replyText);
+        };
+
+        window.clearPakiHistory = async function () {
+            pakiMessages = [
+                {
+                    id: 'welcome',
+                    role: 'assistant',
+                    text: 'Riwayat chat dibersihkan! Ada pertanyaan lain soal packing kamu?',
+                    createdAt: 0
+                }
+            ];
+            renderPakiMessages();
+            if (!currentUser) return;
+            try {
+                const colRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'ai_chats');
+                const snap = await getDocs(colRef);
+                await Promise.all(snap.docs.map(d => deleteDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'ai_chats', d.id))));
+            } catch (err) {
+                console.warn('Gagal menghapus riwayat di Firestore:', err);
+            }
+        };
+
+        // Auth before Firestore queries
+        (async () => {
+            try {
+                await signInAnonymously(auth);
+            } catch (err) {
+                console.warn('Auth anonim gagal (pastikan Anonymous Auth aktif di Firebase Console):', err);
+            }
+        })();
+
+        onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            if (user) subscribeToChats(user);
+        });
+
+        renderPakiMessages();
     </script>
 </body>
 </html>
