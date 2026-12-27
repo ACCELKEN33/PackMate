@@ -125,6 +125,10 @@
                     <i data-lucide="check-square" class="w-4 h-4"></i>
                     <span>Daftar Saya</span>
                 </button>
+                <button onclick="openFeedbackModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold text-ocean-700 bg-ocean-50 hover:bg-ocean-100 transition-colors" title="Kirim Saran">
+                    <i data-lucide="message-square-plus" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Saran</span>
+                </button>
                 <button onclick="openResetModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-rose-600 hover:bg-rose-50 transition-colors" title="Reset Data">
                     <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
                     <span class="hidden sm:inline">Reset</span>
@@ -479,10 +483,60 @@
     </main>
 
     <!-- Footer -->
-    <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-500 no-print">
+    <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-500 no-print space-y-2">
         <p class="font-medium">PackMate — Smart Traveling & Event Packing Calculator</p>
-        <p class="mt-1">Semua data tersimpan otomatis di browser kamu (localStorage). Aman tanpa perlu login.</p>
+        <p>Semua data tersimpan otomatis di browser kamu (localStorage). Aman tanpa perlu login.</p>
+        <div class="pt-1">
+            <button type="button" onclick="openFeedbackModal()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-ocean-200 text-ocean-700 hover:bg-ocean-50 font-semibold transition-colors shadow-sm">
+                <i data-lucide="message-square-plus" class="w-3.5 h-3.5"></i>
+                <span>Kirim Saran & Masukan</span>
+            </button>
+        </div>
     </footer>
+
+    <!-- Modal Saran & Masukan -->
+    <div id="feedback-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 fade-in">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-ocean-50 text-ocean-600 flex items-center justify-center">
+                        <i data-lucide="message-square-plus" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-base text-slate-900">Kirim Saran & Masukan</h4>
+                        <p class="text-[11px] text-slate-500">Bantu tim PackMate jadi lebih baik</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeFeedbackModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleFeedbackSubmit(event)" class="space-y-3.5">
+                <div>
+                    <label for="feedback-name" class="block text-xs font-bold text-slate-700 mb-1">Nama (Opsional)</label>
+                    <input type="text" id="feedback-name" placeholder="Contoh: Budi / Anonim" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-ocean-500 focus:ring-2 focus:ring-ocean-100 outline-none text-sm">
+                </div>
+                <div>
+                    <label for="feedback-category" class="block text-xs font-bold text-slate-700 mb-1">Kategori</label>
+                    <select id="feedback-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-ocean-500 outline-none text-sm font-medium text-slate-700">
+                        <option value="Fitur">Usulan Fitur</option>
+                        <option value="Bug">Laporan Bug / Error</option>
+                        <option value="Tampilan">Tampilan & Desain</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="feedback-message" class="block text-xs font-bold text-slate-700 mb-1">Pesan / Masukan <span class="text-rose-500">*</span></label>
+                    <textarea id="feedback-message" rows="4" required placeholder="Tulis saran, masukan, atau kendala yang kamu temukan..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-ocean-500 focus:ring-2 focus:ring-ocean-100 outline-none text-sm resize-none"></textarea>
+                </div>
+                <div class="flex gap-2.5 pt-1">
+                    <button type="button" onclick="closeFeedbackModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-colors">Batal</button>
+                    <button type="submit" id="feedback-submit-btn" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-ocean-600 to-teal-500 hover:from-ocean-700 hover:to-teal-600 text-white font-bold text-sm shadow-md transition-all">Kirim Masukan</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <!-- Custom Reset Modal (No alert/confirm) -->
     <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 no-print">
@@ -1019,6 +1073,75 @@
             modal.classList.remove('flex');
         }
 
+        // Feedback Modal Controls
+        function openFeedbackModal() {
+            const modal = document.getElementById('feedback-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeFeedbackModal() {
+            const modal = document.getElementById('feedback-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function handleFeedbackSubmit(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('feedback-name');
+            const categoryInput = document.getElementById('feedback-category');
+            const messageInput = document.getElementById('feedback-message');
+            const submitBtn = document.getElementById('feedback-submit-btn');
+
+            const message = messageInput.value.trim();
+            if (!message) return;
+
+            const payload = {
+                name: nameInput.value.trim() || 'Anonim',
+                category: categoryInput.value || 'Lainnya',
+                message,
+                status: 'baru',
+                createdAt: Date.now()
+            };
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Mengirim...';
+            }
+
+            try {
+                if (typeof window.submitPackMateFeedback === 'function') {
+                    // Timeout 10 detik agar tombol "Mengirim..." tidak macet selamanya
+                    const timeoutPromise = new Promise((_, reject) =>
+                        setTimeout(() => reject(new Error('TIMEOUT')), 10000)
+                    );
+                    await Promise.race([
+                        window.submitPackMateFeedback(payload),
+                        timeoutPromise
+                    ]);
+                    nameInput.value = '';
+                    messageInput.value = '';
+                    closeFeedbackModal();
+                    showToast('Terima kasih! Masukanmu sudah terkirim ke admin.');
+                } else {
+                    showToast('Database belum terhubung. Coba sesaat lagi.');
+                }
+            } catch (err) {
+                console.error('Gagal mengirim masukan:', err);
+                if (err && err.message === 'TIMEOUT') {
+                    showToast('Koneksi lambat/diblokir. Cek Anonymous Auth & Firestore Rules di Firebase.');
+                } else {
+                    showToast('Gagal mengirim masukan. Pastikan Anonymous Auth aktif.');
+                }
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Kirim Masukan';
+                }
+            }
+        }
+
         function confirmResetAll() {
             localStorage.removeItem(STORAGE_KEY);
             state.config = {
@@ -1547,6 +1670,53 @@
             }
             renderPakiMessages();
         });
+    </script>
+
+    <!-- Firebase Module for Saran & Masukan (Terhubung ke admin.html) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'packmate-default-app';
+        // Konfigurasi Firebase asli project PackMate (sama persis dengan admin.html)
+        const firebaseConfig = typeof __firebase_config !== 'undefined'
+            ? JSON.parse(__firebase_config)
+            : {
+                apiKey: "AIzaSyCp6Zcy_UMh7d1M3q7PtHRcTIa4Lp1mdCs",
+                authDomain: "packmate---paki-ai.firebaseapp.com",
+                projectId: "packmate---paki-ai",
+                storageBucket: "packmate---paki-ai.firebasestorage.app",
+                messagingSenderId: "107622391667",
+                appId: "1:107622391667:web:fbce0384b732d0ed2e6f06",
+                measurementId: "G-0BJ8ESP07L"
+            };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        async function initFeedbackAuth() {
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (e) {
+                console.warn('Auth Firebase PackMate gagal:', e);
+            }
+        }
+
+        initFeedbackAuth();
+
+        window.submitPackMateFeedback = async (payload) => {
+            if (!auth.currentUser) {
+                await initFeedbackAuth();
+            }
+            const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'packmate_feedbacks');
+            await addDoc(colRef, payload);
+        };
     </script>
 </body>
 </html>
