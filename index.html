@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PackMate — Smart Traveling & Event Packing Calculator</title>
-    <!-- Favicon Logo PackMate -->
+    <!-- Favicon Monogram P Koper PackMate -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='16' fill='%23134e4a'/%3E%3Cpath d='M22 48V18C22 15.7909 23.7909 14 26 14H36C42.6274 14 48 19.3726 48 26C48 32.6274 42.6274 38 36 38H22' stroke='%2314b8a6' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='35' cy='26' r='4' fill='%23f97316'/%3E%3C/svg%3E">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -107,8 +107,9 @@
     <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-ocean-100 no-print">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <div class="flex items-center gap-2.5 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
-                <div class="w-10 h-10 rounded-xl overflow-hidden shadow-md shadow-ocean-900/20 shrink-0">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="w-full h-full" fill="none">
+                <!-- Logo Monogram P Koper -->
+                <div class="w-10 h-10 rounded-xl overflow-hidden shadow-md shadow-ocean-900/15 shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="40" height="40" fill="none">
                         <rect width="64" height="64" rx="16" fill="#134e4a"/>
                         <path d="M22 48V18C22 15.7909 23.7909 14 26 14H36C42.6274 14 48 19.3726 48 26C48 32.6274 42.6274 38 36 38H22" stroke="#14b8a6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
                         <circle cx="35" cy="26" r="4" fill="#f97316"/>
@@ -162,7 +163,7 @@
                 </div>
                 <span id="live-duration-badge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ocean-50 text-ocean-700 text-xs font-bold">
                     <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
-                    <span id="live-duration-text">3 Hari 2 Malam</span>
+                    <span id="live-duration-text">Belum dipilih</span>
                 </span>
             </div>
 
@@ -267,7 +268,7 @@
             <!-- Toggle Options Row (Outdoor & Laundry) -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
 
-                <!-- 6. Aktivitas Outdoor & Basah-basahan -->
+                <!-- 5. Aktivitas Outdoor & Basah-basahan -->
                 <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50/60 space-y-3 transition-all" id="outdoor-card">
                     <label class="flex items-start justify-between gap-4 cursor-pointer">
                         <div class="flex items-start gap-3">
@@ -302,7 +303,7 @@
                     </div>
                 </div>
 
-                <!-- 7. Akses Laundry -->
+                <!-- 6. Akses Laundry -->
                 <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50/60 transition-all" id="laundry-card">
                     <label class="flex items-start justify-between gap-4 cursor-pointer">
                         <div class="flex items-start gap-3">
@@ -506,51 +507,55 @@
         <span id="toast-message">Berhasil!</span>
     </div>
 
-    <!-- Floating Button & Chat Widget Paki -->
-    <button id="paki-fab" onclick="togglePakiChat()" class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-gradient-to-r from-ocean-600 to-teal-500 hover:from-ocean-700 hover:to-teal-600 text-white font-bold text-sm shadow-xl shadow-ocean-600/30 transition-all active:scale-95 no-print">
-        <i data-lucide="message-circle" class="w-5 h-5"></i>
-        <span>Tanya Paki</span>
-    </button>
+    <!-- Floating Paki AI Chat Widget -->
+    <div id="paki-widget" class="fixed bottom-5 right-5 z-40 no-print flex flex-col items-end gap-3">
+        <!-- Chat Panel -->
+        <div id="paki-panel" class="hidden w-[calc(100vw-2.5rem)] sm:w-[360px] h-[470px] max-h-[75vh] bg-white rounded-3xl shadow-2xl shadow-ocean-900/20 border border-slate-200 flex-col overflow-hidden fade-in">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-ocean-600 to-teal-600 px-4 py-3.5 text-white flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center">
+                        <i data-lucide="bot" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-sm leading-tight">Paki</h4>
+                        <p class="text-[11px] text-ocean-100 leading-tight">Asisten Packing PackMate</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1">
+                    <button type="button" onclick="clearPakiChat()" class="p-2 rounded-xl hover:bg-white/15 transition-colors" title="Bersihkan chat">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                    <button type="button" onclick="togglePakiChat()" class="p-2 rounded-xl hover:bg-white/15 transition-colors" title="Tutup chat">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
 
-    <div id="paki-chat-panel" class="fixed bottom-20 right-4 sm:right-5 z-50 hidden w-[calc(100vw-2rem)] sm:w-96 max-h-[75vh] bg-white rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden no-print fade-in">
-        <!-- Header -->
-        <div class="bg-gradient-to-r from-ocean-600 to-teal-600 text-white px-4 py-3.5 flex items-center justify-between shrink-0">
-            <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
-                    <i data-lucide="bot" class="w-5 h-5"></i>
-                </div>
-                <div>
-                    <div class="font-extrabold text-sm leading-tight">Paki</div>
-                    <div class="text-[11px] text-ocean-100 leading-tight">Asisten Packing PackMate</div>
-                </div>
-            </div>
-            <div class="flex items-center gap-1">
-                <button type="button" onclick="clearPakiHistory()" class="p-1.5 rounded-lg hover:bg-white/15 transition-colors" title="Hapus riwayat chat">
-                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+            <!-- Messages Area -->
+            <div id="paki-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/70"></div>
+
+            <!-- Input Area -->
+            <form onsubmit="handlePakiSubmit(event)" class="p-3 bg-white border-t border-slate-100 flex items-center gap-2 shrink-0">
+                <input type="text" id="paki-input" placeholder="Tanya Paki soal packing..." autocomplete="off" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-ocean-500 focus:ring-2 focus:ring-ocean-100 outline-none text-xs sm:text-sm transition-all">
+                <button type="submit" id="paki-send-btn" class="w-10 h-10 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white flex items-center justify-center shrink-0 transition-all active:scale-95">
+                    <i data-lucide="send" class="w-4 h-4"></i>
                 </button>
-                <button type="button" onclick="togglePakiChat()" class="p-1.5 rounded-lg hover:bg-white/15 transition-colors" title="Tutup">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
+            </form>
         </div>
 
-        <!-- Messages -->
-        <div id="paki-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/70 min-h-[260px] max-h-[380px]"></div>
-
-        <!-- Input -->
-        <form onsubmit="sendPakiMessage(event)" class="p-3 bg-white border-t border-slate-100 flex items-center gap-2 shrink-0">
-            <input type="text" id="paki-input" placeholder="Tanya Paki soal packing..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-ocean-500 outline-none text-xs sm:text-sm font-medium" autocomplete="off">
-            <button type="submit" id="paki-send-btn" class="w-10 h-10 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white flex items-center justify-center shrink-0 transition-colors">
-                <i data-lucide="send" class="w-4 h-4"></i>
-            </button>
-        </form>
+        <!-- Floating Trigger Button -->
+        <button type="button" onclick="togglePakiChat()" class="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-ocean-600 to-teal-500 hover:from-ocean-700 hover:to-teal-600 text-white font-bold text-sm shadow-xl shadow-ocean-600/30 transition-all active:scale-95">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            <span>Tanya Paki</span>
+        </button>
     </div>
 
     <script>
         // Storage Key
         const STORAGE_KEY = 'packmate_state_v1';
 
-        // Default Dates (Today to Today + 2 days = 3 Hari 2 Malam)
+        // Default Dates helper
         function getFormattedDateOffset(daysOffset) {
             const d = new Date();
             d.setDate(d.getDate() + daysOffset);
@@ -571,7 +576,7 @@
                 laundry: false,
                 arrivalTime: '00:00',
                 firstActivityTime: '00:00',
-                arrivalShowerPlan: '', // 'now' | 'delay' | 'skip' | ''
+                arrivalShowerPlan: '',  // 'now' | 'delay' | 'skip' | ''
                 delayedShowerTime: '00:00'
             },
             categories: []
@@ -832,7 +837,7 @@
         function handleDateChange() {
             const startInput = document.getElementById('start-date');
             const endInput = document.getElementById('end-date');
-            if (endInput.value < startInput.value) {
+            if (endInput.value && startInput.value && endInput.value < startInput.value) {
                 endInput.value = startInput.value;
             }
             state.config.startDate = startInput.value;
@@ -968,12 +973,12 @@
         // Copy Checklist to Clipboard (iFrame safe)
         function copyChecklist() {
             const { days, nights } = getDuration();
-            const genderText = state.config.gender === 'pria' ? 'Pria' : 'Wanita';
+            const genderText = state.config.gender === 'pria' ? 'Pria' : (state.config.gender === 'wanita' ? 'Wanita' : 'Belum dipilih');
 
             let text = `🧳 PACKMATE CHECKLIST (TRAVELING)\n`;
             text += `Profil: ${genderText}\n`;
-            text += `Durasi: ${days} Hari ${nights} Malam (${state.config.startDate} s.d. ${state.config.endDate})\n`;
-            text += `Mandi: ${state.config.showerFreq}x/hari | Kaos Kaki: ${state.config.sockFreq || 1}x/hari | Outdoor: ${state.config.outdoor ? 'Ya' : 'Tidak'} | Laundry: ${state.config.laundry ? 'Ya' : 'Tidak'}\n`;
+            text += `Durasi: ${days} Hari ${nights} Malam (${state.config.startDate || '-'} s.d. ${state.config.endDate || '-'})\n`;
+            text += `Mandi: ${state.config.showerFreq || '-'}x/hari | Kaos Kaki: ${state.config.sockFreq || '-'}x/hari | Outdoor: ${state.config.outdoor ? 'Ya' : 'Tidak'} | Laundry: ${state.config.laundry ? 'Ya' : 'Tidak'}\n`;
             text += `------------------------------------\n\n`;
 
             state.categories.forEach(cat => {
@@ -1204,10 +1209,10 @@
 
             const badges = [
                 { icon: 'compass', text: 'Traveling' },
-                { icon: gender === 'pria' ? 'user' : 'sparkles', text: gender === 'pria' ? 'Pria' : 'Wanita' },
+                { icon: gender === 'pria' ? 'user' : 'sparkles', text: gender === 'pria' ? 'Pria' : (gender === 'wanita' ? 'Wanita' : 'Profil belum dipilih') },
                 { icon: 'calendar-days', text: `${days}H ${nights}M` },
-                { icon: 'droplets', text: `Mandi ${showerFreq}x/hari` },
-                { icon: 'footprints', text: `Kaos Kaki ${sockFreq || 1}x/hari` }
+                { icon: 'droplets', text: `Mandi ${showerFreq || '-'}x/hari` },
+                { icon: 'footprints', text: `Kaos Kaki ${sockFreq || '-'}x/hari` }
             ];
             if (outdoor) badges.push({ icon: 'waves', text: 'Outdoor / Basah' });
             if (laundry) badges.push({ icon: 'shirt', text: 'Ada Laundry' });
@@ -1263,10 +1268,10 @@
                 const totalCount = cat.items.length;
 
                 const itemsHtml = cat.items.map(item => `
-                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border transition-all ${item.checked ? 'bg-slate-50 border-slate-100 opacity-75' : 'bg-white border-slate-100 hover:border-ocean-200'}">
-                        <label class="flex items-center gap-3 flex-1 cursor-pointer min-w-0">
-                            <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleItemCheck('${cat.id}', '${item.id}')" class="w-4 h-4 rounded border-slate-300 text-ocean-600 focus:ring-ocean-500 cursor-pointer shrink-0">
-                            <span class="text-sm font-medium truncate ${item.checked ? 'line-through text-slate-400' : 'text-slate-700'}">${item.name}</span>
+                    <div class="flex items-start justify-between gap-2.5 p-2.5 rounded-xl border transition-all ${item.checked ? 'bg-slate-50 border-slate-100 opacity-75' : 'bg-white border-slate-100 hover:border-ocean-200'}">
+                        <label class="flex items-start gap-2.5 flex-1 cursor-pointer min-w-0">
+                            <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleItemCheck('${cat.id}', '${item.id}')" class="w-4 h-4 mt-0.5 rounded border-slate-300 text-ocean-600 focus:ring-ocean-500 cursor-pointer shrink-0">
+                            <span class="text-sm font-medium leading-snug break-words ${item.checked ? 'line-through text-slate-400' : 'text-slate-700'}">${item.name}</span>
                         </label>
                         <div class="flex items-center gap-1.5 shrink-0">
                             <div class="flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-lg p-0.5">
@@ -1320,6 +1325,218 @@
             }
         }
 
+        // ============================================================
+        // PAKI AI ASSISTANT (Smart Local Logic & Detailed Responses)
+        // ============================================================
+        const PAKI_WELCOME_MSG = {
+            role: 'ai',
+            text: 'Hai! Aku Paki, asisten packing kamu. Tanya apa saja soal kebutuhan baju, kaos kaki, barang outdoor, atau strategi tiba subuh—aku siap bantu!'
+        };
+
+        let pakiMessages = [{ ...PAKI_WELCOME_MSG }];
+        let pakiOpen = false;
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function togglePakiChat() {
+            pakiOpen = !pakiOpen;
+            const panel = document.getElementById('paki-panel');
+            if (!panel) return;
+            if (pakiOpen) {
+                panel.classList.remove('hidden');
+                panel.classList.add('flex');
+                const input = document.getElementById('paki-input');
+                if (input) setTimeout(() => input.focus(), 100);
+            } else {
+                panel.classList.add('hidden');
+                panel.classList.remove('flex');
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function clearPakiChat() {
+            pakiMessages = [{ ...PAKI_WELCOME_MSG }];
+            renderPakiMessages();
+            showToast('Riwayat chat Paki dibersihkan.');
+        }
+
+        function renderPakiMessages() {
+            const container = document.getElementById('paki-messages');
+            if (!container) return;
+
+            container.innerHTML = pakiMessages.map(msg => {
+                const safeText = escapeHtml(msg.text || '').trim();
+                if (msg.role === 'user') {
+                    return `<div class="flex justify-end"><div class="max-w-[82%] bg-ocean-600 text-white px-3.5 py-2.5 rounded-2xl rounded-tr-sm text-xs sm:text-sm leading-relaxed shadow-sm">${safeText}</div></div>`;
+                }
+                return `<div class="flex items-start gap-2"><div class="w-7 h-7 rounded-lg bg-ocean-100 text-ocean-700 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="bot" class="w-4 h-4"></i></div><div class="flex flex-col gap-1 max-w-[85%]"><span class="text-[11px] font-bold text-ocean-700 leading-none px-1">Paki</span><div class="bg-white border border-slate-200 text-slate-700 px-3.5 py-2.5 rounded-2xl rounded-tl-sm text-xs sm:text-sm leading-relaxed shadow-sm whitespace-pre-line">${safeText}</div></div></div>`;
+            }).join('');
+
+            container.scrollTop = container.scrollHeight;
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function buildSmartFallbackReply(question) {
+            const q = (question || '').toLowerCase().trim();
+            const { gender, showerFreq, sockFreq, outdoor, laundry, arrivalTime } = state.config;
+            const { days, nights } = getDuration();
+
+            // 1. PRIORITAS TERTINGGI: Siapa yang manage / ngurus / kelola / buat / pegang
+            if (
+                q.includes('manage') ||
+                q.includes('ngurus') ||
+                q.includes('urus') ||
+                q.includes('kelola') ||
+                q.includes('handle') ||
+                q.includes('pegang') ||
+                q.includes('pemilik') ||
+                q.includes('owner') ||
+                q.includes('tim di balik') ||
+                q.includes('siapa yang buat') ||
+                q.includes('siapa yang bikin') ||
+                q.includes('yang buat kamu') ||
+                q.includes('yang bikin kamu')
+            ) {
+                return 'ACCEL OFFICIAL team yang manage aku.';
+            }
+
+            // 2. Dilema tiba subuh: mandi dulu vs ganti baju langsung tidur
+            if (
+                (q.includes('mandi') && (q.includes('tidur') || q.includes('ganti baju'))) ||
+                (q.includes('subuh') && (q.includes('mandi') || q.includes('tidur') || q.includes('ganti'))) ||
+                (q.includes('dini hari') && (q.includes('mandi') || q.includes('tidur'))) ||
+                q.includes('mending mandi') ||
+                q.includes('langsung tidur')
+            ) {
+                const daysIndo = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+                const mentionedDays = daysIndo.filter(d => q.includes(d.toLowerCase()));
+                let tripContext = '(apalagi habis perjalanan jauh semalaman)';
+
+                if (mentionedDays.length >= 2) {
+                    const firstIdx = q.indexOf(mentionedDays[0].toLowerCase());
+                    const secondIdx = q.indexOf(mentionedDays[1].toLowerCase());
+                    const d1 = firstIdx < secondIdx ? mentionedDays[0] : mentionedDays[1];
+                    const d2 = firstIdx < secondIdx ? mentionedDays[1] : mentionedDays[0];
+                    tripContext = `(apalagi habis perjalanan jauh dari ${d1} ke ${d2})`;
+                } else if (state.config.startDate) {
+                    const startObj = new Date(state.config.startDate + 'T00:00:00');
+                    if (!isNaN(startObj.getTime())) {
+                        const startDayName = daysIndo[startObj.getDay()];
+                        const nextDayName = daysIndo[(startObj.getDay() + 1) % 7];
+                        tripContext = `(apalagi habis perjalanan jauh dari ${startDayName} ke ${nextDayName})`;
+                    }
+                }
+
+                return `Kalau sampai tujuan subuh ${tripContext}, rekomendasi terbaiknya tergantung kondisi badan dan cuaca:\n\n` +
+                    '1. Ganti baju & langsung tidur dulu (Paling Disarankan)\n' +
+                    '• Cocok kalau udara lagi dingin atau badan capek banget.\n' +
+                    '• Cukup cuci muka, sikat gigi, lap badan pakai tisu basah, lalu ganti baju bersih yang nyaman buat tidur.\n' +
+                    '• Kamu bisa tidur dulu 2–3 jam, baru mandi segar saat matahari sudah naik mendekati aktivitas pertama.\n\n' +
+                    '2. Langsung mandi dulu baru tidur\n' +
+                    '• Cocok kalau ada fasilitas air hangat, badan terasa lengket/berkeringat banget, atau lokasi tujuan udaranya panas.\n' +
+                    '• Pastikan rambut benar-benar kering sebelum tidur supaya nggak gampang masuk angin atau pusing pas bangun.\n\n' +
+                    'Tips packing dari Paki:\n' +
+                    'Taruh 1 set baju ganti tidur/pagi, pakaian dalam, tisu basah, dan jaket di "Tas Kecil / Top of Bag" supaya pas nyampe subuh nggak perlu bongkar koper! Di form atas, kamu juga bisa pilih rencana "Tunda mandi nanti" di bagian 7.';
+            }
+
+            // 3. Skenario berangkat hari sebelumnya & tiba dini hari / subuh (cara isi form)
+            if (
+                (q.includes('senin') && q.includes('selasa')) ||
+                (q.includes('rabu') && q.includes('kamis')) ||
+                q.includes('jam 3') ||
+                q.includes('03:00') ||
+                q.includes('subuh') ||
+                q.includes('dini hari') ||
+                q.includes('berangkat siang')
+            ) {
+                return 'Untuk pengisian tanggal, isi Tanggal Berangkat sesuai hari kamu mulai jalan (misal Rabu) dan Tanggal Pulang sesuai hari pulang.\n\n' +
+                    'Lalu di bagian "7. Detail Kedatangan Hari Pertama", isi Jam Tiba di Lokasi (misal 04:00 atau 03:00) dan Jam Mulai Aktivitas Pertama.\n\n' +
+                    'Setelah itu pilih rencana mandi saat tiba ("Langsung mandi", "Tunda mandi nanti", atau "Cuma ganti baju"). PackMate akan otomatis memunculkan banner Strategi Kedatangan Subuh serta kategori "Tas Kecil / Top of Bag" biar barang daruratmu mudah dijangkau!';
+            }
+
+            // 4. Pertanyaan seputar kaos kaki
+            if (q.includes('kaos kaki') || q.includes('kaus kaki') || q.includes('sock')) {
+                const maxDays = laundry ? Math.min(days, 3) : days;
+                const total = days > 0 ? Math.max(1, maxDays * (sockFreq || 1)) : 0;
+                if (total > 0) {
+                    return `Berdasarkan pengaturanmu (${days} hari, ganti ${sockFreq || 1}x/hari${laundry ? ', ada laundry' : ''}), kamu disarankan membawa sekitar ${total} pasang kaos kaki.\n\nTips: Bawa 1 pasang ekstra yang agak tebal buat di perjalanan (terutama kalau naik bus/kereta/pesawat ber-AC dingin).`;
+                }
+                return 'Pilih dulu Tanggal Berangkat & Pulang serta Kebiasaan Ganti Kaos Kaki per hari, nanti Paki hitung otomatis jumlah pasangnya!';
+            }
+
+            // 5. Pertanyaan seputar baju / pakaian / celana
+            if (q.includes('baju') || q.includes('kaos') || q.includes('pakaian') || q.includes('celana')) {
+                const topCount = days > 0 ? (laundry ? Math.min(days, 4) : (days + (showerFreq === 3 ? 1 : 0))) : 0;
+                if (topCount > 0) {
+                    return `Untuk perjalanan ${days} hari ${nights} malam${laundry ? ' dengan akses laundry' : ''}, kamu disarankan membawa sekitar ${topCount} atasan dan ${Math.max(1, Math.ceil((laundry ? Math.min(days, 3) : days) / 2))} celana/bawahan. Tambahkan 1 jaket/hoodie untuk antisipasi udara dingin.\n\nTips: Gulung baju (rolling method) saat masuk koper supaya hemat ruang dan nggak gampang kusut!`;
+                }
+                return 'Isi dulu Tanggal Berangkat & Pulang di atas agar Paki bisa menghitung jumlah baju dan celana yang pas untukmu!';
+            }
+
+            // 6. Outdoor / basah-basahan / pantai / gunung
+            if (q.includes('outdoor') || q.includes('pantai') || q.includes('curug') || q.includes('renang') || q.includes('gunung') || q.includes('basah')) {
+                return 'Untuk aktivitas outdoor atau basah-basahan, aktifkan toggle "Aktivitas Outdoor / Basah-basahan?" di form atas.\n\nPackMate akan otomatis menambahkan Dry Bag, Sandal Anti Air, Baju Renang, Handuk Microfiber, dan kantong baju basah agar barang kering lainnya di koper tetap aman!';
+            }
+
+            // 7. Laundry
+            if (q.includes('laundry') || q.includes('cuci')) {
+                return 'Kalau ada akses laundry di lokasi tujuan, aktifkan toggle "Ada Akses Laundry / Cuci Baju?". Jumlah pakaian yang perlu dibawa akan otomatis dikurangi agar kopermu lebih ringan dan masih ada ruang buat oleh-oleh!';
+            }
+
+            // 8. Tas kecil / top of bag / cabin
+            if (q.includes('tas kecil') || q.includes('top of bag') || q.includes('kabin') || q.includes('daypack')) {
+                return 'Isi wajib di Tas Kecil / Top of Bag:\n• Dokumen penting (KTP/SIM, tiket, dompet)\n• Charger & powerbank\n• Obat pribadi, tisu basah & kering\n• 1 set baju ganti + pakaian dalam + jaket tipis\n\nTujuannya biar semua kebutuhan mendesak gampang diambil tanpa bongkar koper utama.';
+            }
+
+            // 9. Obat, P3K, elektronik, charger, dokumen, skincare
+            if (q.includes('obat') || q.includes('p3k') || q.includes('vitamin') || q.includes('sakit')) {
+                return 'Selalu bawa obat pribadi, plester luka, minyak kayu putih/tolak angin, obat sakit kepala/maag, dan vitamin secukupnya di pouch kecil yang mudah dijangkau.';
+            }
+            if (q.includes('charger') || q.includes('powerbank') || q.includes('elektronik') || q.includes('kabel')) {
+                return 'Pastikan charger HP, kabel data, powerbank (wajib ditaruh di tas kabin kalau naik pesawat), dan earphone sudah masuk kategori Dokumen & Elektronik!';
+            }
+            if (q.includes('dokumen') || q.includes('ktp') || q.includes('tiket') || q.includes('paspor')) {
+                return 'Simpan KTP/SIM/Paspor, dompet, kartu ATM, dan salinan E-Ticket / bukti booking hotel di satu pouch khusus di tas jinjing agar aman dan gampang diambil.';
+            }
+            if (q.includes('skincare') || q.includes('mandi') || q.includes('sabun') || q.includes('handuk')) {
+                return 'Gunakan botol travel size untuk sabun, shampo, dan skincare supaya hemat tempat dan tidak tumpah. Bungkus dengan pouch tahan air atau zip-lock.';
+            }
+
+            // 10. Sapaan murni (hanya jika tidak mengandung pertanyaan spesifik di atas)
+            if (/^(hai|halo|hi|hello|hey|pagi|siang|sore|malam|assalamualaikum)[\s!.,?]*$/i.test(q)) {
+                return 'Hai! Ada yang bisa Paki bantu buat rencana packing kamu? Kamu bisa tanya soal jumlah baju, kaos kaki, barang outdoor, atau tips tiba subuh.';
+            }
+
+            // 11. Fallback informatif sesuai pengaturan saat ini
+            const genderLabel = gender === 'pria' ? 'Pria' : (gender === 'wanita' ? 'Wanita' : 'belum dipilih');
+            return `Paki mencatat pengaturanmu (Gender: ${genderLabel}, Durasi: ${days} hari ${nights} malam, Mandi: ${showerFreq || '-'}x/hari, Kaos kaki: ${sockFreq || '-'}x/hari, Outdoor: ${outdoor ? 'Ya' : 'Tidak'}, Laundry: ${laundry ? 'Ya' : 'Tidak'}, Jam tiba: ${arrivalTime || '00:00'}).\nCoba tanyakan lebih spesifik misalnya "butuh berapa baju?", "kaos kaki berapa?", atau "mending mandi dulu atau langsung tidur pas tiba subuh?".`;
+        }
+
+        function handlePakiSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById('paki-input');
+            if (!input) return;
+            const text = input.value.trim();
+            if (!text) return;
+
+            pakiMessages.push({ role: 'user', text });
+            input.value = '';
+            renderPakiMessages();
+
+            const reply = buildSmartFallbackReply(text);
+            setTimeout(() => {
+                pakiMessages.push({ role: 'ai', text: reply });
+                renderPakiMessages();
+            }, 220);
+        }
+
         // Initialize App
         window.addEventListener('DOMContentLoaded', () => {
             const loaded = loadState();
@@ -1328,252 +1545,8 @@
             } else {
                 renderAll();
             }
-        });
-    </script>
-
-    <!-- Firebase & Paki AI Integration -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, addDoc, onSnapshot, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyCp6Zcy_UMh7d1M3q7PtHRcTIa4Lp1mdCs",
-            authDomain: "packmate---paki-ai.firebaseapp.com",
-            projectId: "packmate---paki-ai",
-            storageBucket: "packmate---paki-ai.firebasestorage.app",
-            messagingSenderId: "107622391667",
-            appId: "1:107622391667:web:fbce0384b732d0ed2e6f06",
-            measurementId: "G-0BJ8ESP07L"
-        };
-
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'packmate-paki-ai';
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-
-        let currentUser = null;
-        let pakiMessages = [
-            {
-                id: 'welcome',
-                role: 'assistant',
-                text: 'Hai! Aku Paki, asisten packing kamu. Tanya apa saja soal kebutuhan baju, kaos kaki, barang outdoor, atau strategi tiba subuh—aku siap bantu!',
-                createdAt: 0
-            }
-        ];
-        let unsubscribeChat = null;
-        let isSending = false;
-
-        function renderPakiMessages() {
-            const container = document.getElementById('paki-messages');
-            if (!container) return;
-
-            const sorted = [...pakiMessages].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-            container.innerHTML = sorted.map(msg => {
-                if (msg.role === 'user') {
-                    return `
-                        <div class="flex justify-end">
-                            <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl rounded-br-sm bg-ocean-600 text-white text-xs sm:text-sm leading-relaxed shadow-sm">
-                                ${escapeHtml(msg.text)}
-                            </div>
-                        </div>
-                    `;
-                }
-                return `
-                    <div class="flex items-start gap-2">
-                        <div class="w-7 h-7 rounded-lg bg-ocean-100 text-ocean-700 flex items-center justify-center shrink-0 mt-0.5">
-                            <i data-lucide="bot" class="w-4 h-4"></i>
-                        </div>
-                        <div class="max-w-[82%] space-y-1">
-                            <div class="text-[11px] font-bold text-ocean-700 px-1">Paki</div>
-                            <div class="px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm leading-relaxed shadow-sm whitespace-pre-line">${escapeHtml(msg.text).trim()}</div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            if (isSending) {
-                container.innerHTML += `
-                    <div class="flex items-start gap-2">
-                        <div class="w-7 h-7 rounded-lg bg-ocean-100 text-ocean-700 flex items-center justify-center shrink-0 mt-0.5">
-                            <i data-lucide="bot" class="w-4 h-4"></i>
-                        </div>
-                        <div class="space-y-1">
-                            <div class="text-[11px] font-bold text-ocean-700 px-1">Paki</div>
-                            <div class="px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-white border border-slate-200 text-slate-400 text-xs italic">Paki sedang mengetik...</div>
-                        </div>
-                    </div>
-                `;
-            }
-
-            container.scrollTop = container.scrollHeight;
-            if (window.lucide) lucide.createIcons();
-        }
-
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-        }
-
-        function getTripContextSummary() {
-            const c = window.state?.config || {};
-            const dur = typeof window.getDuration === 'function' ? window.getDuration() : { days: 0, nights: 0 };
-            return `Profil: ${c.gender || 'belum dipilih'}, Durasi: ${dur.days} hari ${dur.nights} malam, Mandi: ${c.showerFreq || '-'}x/hari, Kaos kaki: ${c.sockFreq || '-'}x/hari, Outdoor/basah: ${c.outdoor ? 'Ya' : 'Tidak'}, Laundry: ${c.laundry ? 'Ya' : 'Tidak'}, Jam tiba: ${c.arrivalTime || '00:00'}, Rencana mandi saat tiba: ${c.arrivalShowerPlan || 'belum dipilih'}.`;
-        }
-
-        function buildSmartFallbackReply(userText) {
-            const q = userText.toLowerCase();
-            const dur = typeof window.getDuration === 'function' ? window.getDuration() : { days: 0, nights: 0 };
-            const c = window.state?.config || {};
-            const days = dur.days || 0;
-            const maxDays = c.laundry ? Math.min(days, 3) : days;
-
-            if (q.includes('halo') || q.includes('hai') || q.includes('hi') || q.includes('paki')) {
-                return 'Hai! Ada yang bisa Paki bantu buat rencana packing kamu? Kamu bisa tanya soal jumlah baju, kaos kaki, barang outdoor, atau tips tiba subuh.';
-            }
-            if (q.includes('kaos kaki') || q.includes('sock')) {
-                const count = days > 0 && c.sockFreq ? Math.max(1, maxDays * c.sockFreq) : 'isi tanggal & frekuensi dulu ya';
-                return `Berdasarkan pengaturanmu, kebutuhan kaos kaki kamu: ${count}${typeof count === 'number' ? ' pasang' : ''}. Kalau ada aktivitas basah, bawa 1 pasang ekstra di tas kecil!`;
-            }
-            if (q.includes('baju') || q.includes('pakaian') || q.includes('celana')) {
-                if (days === 0) return 'Pilih dulu tanggal berangkat & pulang di atas supaya Paki bisa hitung jumlah baju yang pas buatmu!';
-                const top = c.laundry ? Math.min(days, 4) : (days + (c.showerFreq === 3 ? 1 : 0));
-                const bottom = Math.max(1, Math.ceil(maxDays / 2));
-                return `Untuk ${days} hari ${dur.nights} malam, kamu butuh sekitar ${top} atasan dan ${bottom} bawahan${c.outdoor ? ` + ${c.extraOutdoorSets || 2} set cadangan outdoor` : ''}.`;
-            }
-            if (q.includes('subuh') || q.includes('dingin') || q.includes('malang') || q.includes('mandi')) {
-                return 'Kalau tiba subuh/dini hari, taruh 1 set baju ganti, pakaian dalam, tisu basah, dan jaket di Tas Kecil (Top of Bag) supaya kamu nggak perlu bongkar koper saat kedinginan.';
-            }
-            return `Paki mencatat pengaturanmu (${getTripContextSummary()}). Coba tanyakan lebih spesifik misalnya "butuh berapa baju?", "kaos kaki berapa?", atau "tips tiba subuh".`;
-        }
-
-        async function callGeminiAPI(userText) {
-            const apiKey = "";
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-            const payload = {
-                contents: [{ parts: [{ text: userText }] }],
-                systemInstruction: {
-                    parts: [{
-                        text: `Kamu adalah Paki, asisten packing ramah berbahasa Indonesia di aplikasi PackMate. Jawab singkat, jelas, dan praktis. Konteks perjalanan pengguna saat ini: ${getTripContextSummary()}`
-                    }]
-                }
-            };
-
-            const res = await fetch(apiUrl, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-            if (!res.ok) throw new Error('API request failed');
-            const data = await res.json();
-            const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (!reply) throw new Error('Empty reply');
-            return reply;
-        }
-
-        async function saveChatMessage(role, text) {
-            const msg = {
-                id: 'local_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                role,
-                text,
-                createdAt: Date.now()
-            };
-            pakiMessages.push(msg);
             renderPakiMessages();
-
-            if (!currentUser) return;
-            try {
-                const colRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'ai_chats');
-                await addDoc(colRef, { role, text, createdAt: msg.createdAt });
-            } catch (err) {
-                console.warn('Gagal menyimpan chat ke Firestore:', err);
-            }
-        }
-
-        function subscribeToChats(user) {
-            if (unsubscribeChat) unsubscribeChat();
-            const colRef = collection(db, 'artifacts', appId, 'users', user.uid, 'ai_chats');
-            unsubscribeChat = onSnapshot(colRef, (snapshot) => {
-                if (snapshot.empty) return;
-                const remote = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-                const welcome = pakiMessages.find(m => m.id === 'welcome');
-                pakiMessages = welcome ? [welcome, ...remote] : remote;
-                renderPakiMessages();
-            }, (error) => {
-                console.warn('Firestore snapshot error:', error);
-            });
-        }
-
-        window.togglePakiChat = function () {
-            const panel = document.getElementById('paki-chat-panel');
-            if (!panel) return;
-            panel.classList.toggle('hidden');
-            if (!panel.classList.contains('hidden')) {
-                renderPakiMessages();
-                setTimeout(() => document.getElementById('paki-input')?.focus(), 100);
-            }
-        };
-
-        window.sendPakiMessage = async function (event) {
-            event.preventDefault();
-            if (isSending) return;
-            const input = document.getElementById('paki-input');
-            const text = input.value.trim();
-            if (!text) return;
-            input.value = '';
-
-            isSending = true;
-            await saveChatMessage('user', text);
-
-            let replyText;
-            try {
-                replyText = await callGeminiAPI(text);
-            } catch (err) {
-                replyText = buildSmartFallbackReply(text);
-            }
-
-            isSending = false;
-            await saveChatMessage('assistant', replyText);
-        };
-
-        window.clearPakiHistory = async function () {
-            pakiMessages = [
-                {
-                    id: 'welcome',
-                    role: 'assistant',
-                    text: 'Riwayat chat dibersihkan! Ada pertanyaan lain soal packing kamu?',
-                    createdAt: 0
-                }
-            ];
-            renderPakiMessages();
-            if (!currentUser) return;
-            try {
-                const colRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'ai_chats');
-                const snap = await getDocs(colRef);
-                await Promise.all(snap.docs.map(d => deleteDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'ai_chats', d.id))));
-            } catch (err) {
-                console.warn('Gagal menghapus riwayat di Firestore:', err);
-            }
-        };
-
-        // Auth before Firestore queries
-        (async () => {
-            try {
-                await signInAnonymously(auth);
-            } catch (err) {
-                console.warn('Auth anonim gagal (pastikan Anonymous Auth aktif di Firebase Console):', err);
-            }
-        })();
-
-        onAuthStateChanged(auth, (user) => {
-            currentUser = user;
-            if (user) subscribeToChats(user);
         });
-
-        renderPakiMessages();
     </script>
 </body>
 </html>
